@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Erasly</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:20px; overflow-x:hidden; text-align:center;
+    font-family:Georgia, serif; color:#fff;
+    background:linear-gradient(160deg,#2b0a1f,#7a1738 55%,#c2415d);
+  }
+  .carta {
+    position:relative; z-index:1; width:100%; max-width:420px; padding:36px 24px;
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.25);
+    border-radius:24px; box-shadow:0 20px 50px rgba(0,0,0,.35);
+  }
+  .corazon { font-size:64px; display:inline-block; animation:latido 1.3s infinite; }
+  h1 { font-size:2rem; margin:14px 0; line-height:1.25; }
+  p { font-size:1.08rem; line-height:1.7; margin-bottom:14px; }
+  button {
+    margin-top:8px; padding:14px 28px; font-size:1rem; font-family:inherit;
+    border:0; border-radius:50px; background:#fff; color:#7a1738; font-weight:bold;
+  }
+  #mensaje { display:none; margin-top:22px; animation:aparecer 1.2s forwards; }
+  .flota { position:fixed; bottom:-40px; animation:subir linear forwards; pointer-events:none; }
+  @keyframes latido { 0%,100%{transform:scale(1)} 50%{transform:scale(1.18)} }
+  @keyframes subir { to { transform:translateY(-115vh); opacity:0; } }
+  @keyframes aparecer { from{opacity:0; transform:translateY(12px)} to{opacity:1; transform:none} }
+</style>
+</head>
+<body>
+  <main class="carta">
+    <div class="corazon">❤️</div>
+    <h1>Perdóname, mi amor Erasly</h1>
+    <p>Me pediste que te tratara diferente, y te escuché. Perdón por las veces que mi forma de tratarte te hizo sentir que no me importas.</p>
+    <p>Me importas muchísimo. Quiero que lo notes en cómo te hablo, cómo te escucho y cómo estoy para ti, cada día.</p>
+    <button id="boton">Toca aquí 💌</button>
+    <div id="mensaje">
+      <p>Voy a hablarte con respeto y cariño, a escucharte sin ponerme a la defensiva y a demostrarte con detalles que pienso en ti.</p>
+      <p>Tómate el tiempo que necesites. Cuando quieras hablar, aquí estaré para escucharte.</p>
+      <p>Te prometo que voy a cambiar. No te quiero perder.</p>
+      <p><strong>Te amo 🌹</strong></p>
+    </div>
+  </main>
+<script>
+  function corazon() {
+    const c = document.createElement('span');
+    c.className = 'flota';
+    c.textContent = ['❤️','💕','🌹','✨'][Math.floor(Math.random()*4)];
+    c.style.left = Math.random()*92 + 'vw';
+    c.style.fontSize = (14 + Math.random()*20) + 'px';
+    c.style.animationDuration = (5 + Math.random()*5) + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 10000);
+  }
+  setInterval(corazon, 450);
+  document.getElementById('boton').onclick = function () {
+    document.getElementById('mensaje').style.display = 'block';
+    this.style.display = 'none';
+  };
+</script>
+</body>
+</html>
